@@ -27,7 +27,7 @@ def load_model(backbone):
     net=torch.nn.DataParallel(net, device_ids=range(torch.cuda.device_count()))
     net.cuda()
     cudnn.benchmark = True
-    net.load_state_dict(model['net'])
+    net.load_state_dict(model['net'], strict=False)
     return net
 
 def vis(img, boxes, labels, classes,color):
